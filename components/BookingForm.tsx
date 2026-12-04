@@ -7,6 +7,8 @@ type Status = "idle" | "sending" | "success" | "error";
 const field =
   "w-full border border-line bg-cream px-4 py-3.5 text-[0.9375rem] text-ink placeholder:text-muted/70 transition-colors focus:border-teal focus:outline-none";
 
+const dateField = `${field} min-w-0 max-w-full appearance-none`;
+
 const label = "mb-1.5 block text-sm font-medium text-ink";
 
 export interface BookingDefaults {
@@ -87,13 +89,13 @@ export function BookingForm({
           <label htmlFor="checkin" className={label}>
             Check-in <span aria-hidden className="text-gold-deep">*</span>
           </label>
-          <input id="checkin" name="checkin" type="date" required defaultValue={defaults.checkin} className={field} />
+          <input id="checkin" name="checkin" type="date" required defaultValue={defaults.checkin} className={dateField} />
         </div>
         <div>
           <label htmlFor="checkout" className={label}>
             Check-out <span aria-hidden className="text-gold-deep">*</span>
           </label>
-          <input id="checkout" name="checkout" type="date" required defaultValue={defaults.checkout} className={field} />
+          <input id="checkout" name="checkout" type="date" required defaultValue={defaults.checkout} className={dateField} />
         </div>
       </div>
 

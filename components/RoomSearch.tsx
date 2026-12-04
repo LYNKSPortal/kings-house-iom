@@ -6,7 +6,9 @@ import Image from "next/image";
 import type { BookableRoom } from "@/lib/booking";
 
 const field =
-  "w-full border border-line bg-cream px-4 py-3 text-[0.9375rem] text-ink transition-colors focus:border-teal focus:outline-none";
+  "w-full min-w-0 max-w-full border border-line bg-cream px-4 py-3 text-[0.9375rem] text-ink transition-colors focus:border-teal focus:outline-none";
+
+const dateField = `${field} appearance-none`;
 
 const label = "mb-1.5 block text-xs font-medium uppercase tracking-[0.14em] text-ink";
 
@@ -44,7 +46,7 @@ export function RoomSearch({ rooms }: { rooms: BookableRoom[] }) {
                 type="date"
                 value={checkin}
                 onChange={(e) => setCheckin(e.target.value)}
-                className={field}
+                className={dateField}
               />
             </div>
             <div>
@@ -54,7 +56,7 @@ export function RoomSearch({ rooms }: { rooms: BookableRoom[] }) {
                 type="date"
                 value={checkout}
                 onChange={(e) => setCheckout(e.target.value)}
-                className={field}
+                className={dateField}
               />
             </div>
             <div>
