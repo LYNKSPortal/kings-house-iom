@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Kings' House — Website
 
-## Getting Started
+A complete rebuild of [kingshouse.im](https://www.kingshouse.im) — a historic Georgian
+guest house on Queens Promenade, Douglas, Isle of Man.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16** (App Router, React 19, Server Components)
+- **TypeScript**, **Tailwind CSS v4**
+- **Motion** for scroll-triggered animations (respects `prefers-reduced-motion`)
+- **Resend** for the contact form (server-side, honeypot spam protection)
+
+## Develop
 
 ```bash
+npm install
+cp .env.example .env.local   # add RESEND_API_KEY for the contact form
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Environment variables
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Var | Purpose |
+| --- | ------- |
+| `RESEND_API_KEY` | Contact form email delivery (required in production) |
+| `CONTACT_FROM` | Verified Resend sender address |
+| `CONTACT_TO` | Recipient (defaults to bookings@kingshouse.im) |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Without `RESEND_API_KEY` the form returns a friendly error and the rest of the
+site is unaffected.
 
-## Learn More
+## Deploy
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Deploy to Vercel — no extra config needed. Security headers and redirects
+(`/about` → `/history`) live in `next.config.ts`. Bookings link out to the
+existing system at `book.kingshouse.im`.
